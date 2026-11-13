@@ -40,7 +40,7 @@ BOARD_BOOTIMG_HEADER_VERSION := 2
 BOARD_PREBUILT_DTBOIMAGE := $(COMMON_PATH)/prebuilts/dtbo.img
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 
-BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2 androidboot.selinux=permissive
+BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2
 
 BOARD_MKBOOTIMG_ARGS := --base $(BOARD_KERNEL_BASE)
 BOARD_MKBOOTIMG_ARGS += --pagesize $(BOARD_KERNEL_PAGESIZE)
@@ -166,7 +166,9 @@ ENABLE_VENDOR_RIL_SERVICE := true
 VENDOR_SECURITY_PATCH := 2025-01-01
 
 # SELinux
-BOARD_MTK_SEPOLICY_IS_LEGACY := true
+# (BOARD_MTK_SEPOLICY_IS_LEGACY entfernt: toter Schalter, kein Consumer seit
+#  sepolicy_vndr-Commit 541ebff; VENDOR_SECURITY_PATCH steuert nur die Property,
+#  die Policy-Version haengt an BOARD_API_LEVEL)
 include device/mediatek/sepolicy_vndr/SEPolicy.mk
 include device/lineage/sepolicy/libion/sepolicy.mk
 
