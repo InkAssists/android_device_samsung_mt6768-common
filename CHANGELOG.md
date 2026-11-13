@@ -20,6 +20,14 @@ folgt dem ROM-Release (LineageOS 24.0 / Android 17).
   `dac_override` neverallow-gesperrt ist).
 
 ### Fixed
+- **SIM-Erkennung tot / Phone-Startup-ANR:** `secril_config_svc SimConfig` (liest
+  `/mnt/vendor/efs/factory.prop` und setzt `ro.vendor.multisim.simslotcount`) lief blind,
+  weil das generische `efs_file`-Label für `/mnt/vendor/efs` fehlte und der Dienst
+  `mnt_vendor_file:file` nicht lesen darf → `simslotcount=1`, `IRadio/slot2` wurde nie
+  registriert, das DSDS-Framework wartete in `IRadio.getService()` endlos. Fix:
+  EFS-Label wiederhergestellt + Erste-Boot-Bridge (`mnt_vendor_file:file` read, da
+  SimConfig vor der `restorecon_recursive` läuft). Belegt: factory.prop sagt
+  `simslotcount=2`/`dsds`.
 - **Kamera-Crash unter Enforcing (SIGSEGV in `PipelineModelSessionBasic`):**
   `IMtkPower::getService()` lieferte `nullptr` (stille `dontaudit`-Denial auf
   `hal_power_hwservice`), der HAL dereferenzierte ohne Null-Check. Gelöst über
