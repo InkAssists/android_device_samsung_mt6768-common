@@ -39,6 +39,17 @@ folgt dem ROM-Release (LineageOS 24.0 / Android 17).
   M32-Tree nicht) → `vendor/samsung/m32`.
 
 ### Changed
+- **Deutlich besserer Energieverbrauch** (Standby + aktive Nutzung) gegenüber den
+  früheren 24.0-Builds. Zwei belegte Beiträge: (1) die Power-HAL-Perf-Nodes sind per
+  `chmod 0666` direkt beschreibbar — vorher scheiterte jeder Schreibevent am
+  DAC-Check und musste über `CAP_DAC_OVERRIDE` ausweichen, was 24/7 Audit-Spam
+  (logd-Dauerschreiberei, CPU-Wachphasen) produzierte; heute 0 Denials unter Last.
+  (2) `vendor.samsung.hardware.hyper` registriert seinen Service sauber
+  (`add_service` + `service_contexts`) statt im Crash-Loop zu hängen (30 Tombstones
+  am 12.11.). Hinweis zur Einordnung: frühe Messungen liefen zeitweise ohne
+  eingelegte SIM bzw. mit defektem Telefonie-Stack — ohne Mobilfunk ist jedes
+  Gerät sparsamer; die belastbare Standby-Zahl kommt aus Messungen mit aktivem
+  DSDS-Betrieb.
 - SELinux ist jetzt dauerhaft **Enforcing** (`androidboot.selinux=permissive`
   aus der Kernel-Cmdline entfernt); tote Build-Flag
   `BOARD_MTK_SEPOLICY_IS_LEGACY` entfernt.
