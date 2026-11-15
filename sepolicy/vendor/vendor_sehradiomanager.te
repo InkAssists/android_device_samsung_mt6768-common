@@ -1,0 +1,21 @@
+# sehradiomanager: Lineages ISehRadio-Client (hardware/samsung/ril/sehradiomanager).
+# Schickt FW_READY=1 an rild (sonst queued secril seine Signal-Unsols als
+# PendingUnsol und das Framework sieht nie Werte) und beantwortet rilds
+# Two-way-Calls (needSettingValueIndication, needPacketUsage) — unbeantwortet
+# laeuft rild in dokumentierte Hang-/Daten-Kills.
+type vendor_sehradiomanager, domain;
+type vendor_sehradiomanager_exec, exec_type, file_type, vendor_file_type;
+
+init_daemon_domain(vendor_sehradiomanager)
+
+# ISehRadio (HIDL) als Client von rild
+hwbinder_use(vendor_sehradiomanager)
+binder_use(vendor_sehradiomanager)
+hal_client_domain(vendor_sehradiomanager, hal_telephony)
+
+# /vendor/etc/sehradiomanager.conf
+allow vendor_sehradiomanager vendor_file:file r_file_perms;
+
+# ro.vendor.multisim.simslotcount + Konfigurationsprops
+get_prop(vendor_sehradiomanager, vendor_radio_prop)
+get_prop(vendor_sehradiomanager, vendor_default_prop)
