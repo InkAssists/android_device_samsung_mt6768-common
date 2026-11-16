@@ -90,7 +90,7 @@ TARGET_KERNEL_SOURCE := kernel/samsung/mt6768-k419
 TARGET_KERNEL_CONFIG := a13ve_lineage_defconfig
 else
 TARGET_KERNEL_SOURCE := kernel/samsung/mt6768
-TARGET_KERNEL_CONFIG := mt6768-unifiedk414_lineage_defconfig $(TARGET_DEVICE).config
+TARGET_KERNEL_CONFIG := mt6768-unifiedk414_lineage_defconfig m32.config
 endif
 TARGET_KERNEL_CLANG_VERSION := r416183b
 TARGET_KERNEL_CLANG_PATH := $(abspath .)/prebuilts/clang/kernel/$(HOST_PREBUILT_TAG)/clang-$(TARGET_KERNEL_CLANG_VERSION)
@@ -113,7 +113,7 @@ BOARD_ROOT_EXTRA_FOLDERS += efs
 BOARD_SUPER_PARTITION_GROUPS := samsung_dynamic_partitions
 BOARD_SAMSUNG_DYNAMIC_PARTITIONS_PARTITION_LIST := system odm product vendor
 
-ifneq (,$(filter $(TARGET_DEVICE), a32 m32))
+ifneq (,$(filter $(TARGET_DEVICE), a32 m32 m32f))
     BOARD_SUPER_PARTITION_SIZE := 7843348480
     BOARD_SAMSUNG_DYNAMIC_PARTITIONS_SIZE := 7839154176
 endif
@@ -148,6 +148,10 @@ BOARD_HAVE_MTK_FM := true
 # Properties
 TARGET_SYSTEM_PROP += $(COMMON_PATH)/system.prop
 TARGET_VENDOR_PROP += $(COMMON_PATH)/vendor.prop
+# NFC-Props nur fuer Geraete mit NFC-Stack (m32f hat keinen - PLAN-M325F-DUAL-BUILD §6.4)
+ifneq ($(TARGET_DEVICE),m32f)
+TARGET_VENDOR_PROP += $(COMMON_PATH)/nfc.prop
+endif
 
 # Recovery
 BOARD_INCLUDE_RECOVERY_DTBO := true
@@ -208,7 +212,7 @@ ifneq (,$(filter $(TARGET_DEVICE), a22 m22 f22))
 DEVICE_MANIFEST_FILE += $(COMMON_PATH)/configs/vintf/manifest_touch_basic.xml
 endif
 
-ifneq (,$(filter $(TARGET_DEVICE), a32 m32))
+ifneq (,$(filter $(TARGET_DEVICE), a32 m32 m32f))
 DEVICE_MANIFEST_FILE += $(COMMON_PATH)/configs/vintf/manifest_touch_full.xml
 endif
 
