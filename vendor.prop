@@ -105,6 +105,12 @@ persist.vendor.connsys.fm_chipid=mt6631
 ro.vendor.fm.platform=mt6631
 persist.radio.multisim.config=dsds
 
+# The vendor RIL advertises IRadioConfig 1.1 (so setPreferredDataModem is used) but
+# times out on the secondary logical modem, which leaves SIM slot 2 without data.
+# 0 = reactive fallback in PhoneSwitcher, 1 = use the legacy allow-data path from
+# boot (test switch, see docs/analysen/naechster-build-20261117).
+persist.vendor.radio.allow_data=0
+
 # FS-verity
 ro.apk_verity.mode=2
 
