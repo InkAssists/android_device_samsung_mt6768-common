@@ -1,6 +1,5 @@
-# NFC - nur fuer Geraete mit NFC-Stack (BoardConfigCommon.mk gated fuer m32f;
-# der SM-M325F hat laut Firmware-Diff keine NFC-Props im Stock-vendor/build.prop,
-# PLAN-M325F-DUAL-BUILD §6.4)
+# NFC - only for devices with an NFC stack (gated in BoardConfigCommon.mk;
+# the SM-M325F has no NFC props in its stock vendor/build.prop)
 ro.camera.notify_nfc=1
 ro.vendor.nfc.feature.chipname=SLSI
 ro.vendor.nfc.info.antpos=16

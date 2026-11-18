@@ -113,7 +113,7 @@ BOARD_ROOT_EXTRA_FOLDERS += efs
 BOARD_SUPER_PARTITION_GROUPS := samsung_dynamic_partitions
 BOARD_SAMSUNG_DYNAMIC_PARTITIONS_PARTITION_LIST := system odm product vendor
 
-ifneq (,$(filter $(TARGET_DEVICE), a32 m32 m32f))
+ifneq (,$(filter $(TARGET_DEVICE), a32 m32 m32dd))
     BOARD_SUPER_PARTITION_SIZE := 7843348480
     BOARD_SAMSUNG_DYNAMIC_PARTITIONS_SIZE := 7839154176
 endif
@@ -148,8 +148,8 @@ BOARD_HAVE_MTK_FM := true
 # Properties
 TARGET_SYSTEM_PROP += $(COMMON_PATH)/system.prop
 TARGET_VENDOR_PROP += $(COMMON_PATH)/vendor.prop
-# NFC-Props nur fuer Geraete mit NFC-Stack (m32f hat keinen - PLAN-M325F-DUAL-BUILD §6.4)
-ifneq ($(TARGET_DEVICE),m32f)
+# NFC props only for devices that actually have an NFC stack (m32dd has none)
+ifneq ($(TARGET_DEVICE),m32dd)
 TARGET_VENDOR_PROP += $(COMMON_PATH)/nfc.prop
 endif
 
@@ -170,9 +170,9 @@ ENABLE_VENDOR_RIL_SERVICE := true
 VENDOR_SECURITY_PATCH := 2025-01-01
 
 # SELinux
-# (BOARD_MTK_SEPOLICY_IS_LEGACY entfernt: toter Schalter, kein Consumer seit
-#  sepolicy_vndr-Commit 541ebff; VENDOR_SECURITY_PATCH steuert nur die Property,
-#  die Policy-Version haengt an BOARD_API_LEVEL)
+# (BOARD_MTK_SEPOLICY_IS_LEGACY removed: dead switch, no consumer since
+#  sepolicy_vndr commit 541ebff; VENDOR_SECURITY_PATCH only sets the property,
+#  the policy version follows BOARD_API_LEVEL)
 include device/mediatek/sepolicy_vndr/SEPolicy.mk
 include device/lineage/sepolicy/libion/sepolicy.mk
 
@@ -212,7 +212,7 @@ ifneq (,$(filter $(TARGET_DEVICE), a22 m22 f22))
 DEVICE_MANIFEST_FILE += $(COMMON_PATH)/configs/vintf/manifest_touch_basic.xml
 endif
 
-ifneq (,$(filter $(TARGET_DEVICE), a32 m32 m32f))
+ifneq (,$(filter $(TARGET_DEVICE), a32 m32 m32dd))
 DEVICE_MANIFEST_FILE += $(COMMON_PATH)/configs/vintf/manifest_touch_full.xml
 endif
 

@@ -220,8 +220,8 @@ PRODUCT_PACKAGES += \
     android.hardware.neuralnetworks@1.3.vendor \
     libtextclassifier_hash.vendor
 
-# NFC (nur Geraete mit NFC-Stack; f22/m32f ohne - PLAN-M325F-DUAL-BUILD §6.3)
-ifeq (,$(filter f22 m32f,$(TARGET_DEVICE)))
+# NFC (only for devices with an NFC stack; f22 and m32dd have none)
+ifeq (,$(filter f22 m32dd,$(TARGET_DEVICE)))
     PRODUCT_PACKAGES += \
         android.hardware.nfc@1.2.vendor \
         com.android.nfc_extras \
@@ -254,9 +254,9 @@ PRODUCT_PACKAGES += \
     TetheringConfigOverlayCommon \
     WifiOverlayCommon
 
-# FrameworksResOverlayCommon (traegt u.a. das 5000-mAh-Power-Profil) nur fuer FV;
-# m32f bekommt FrameworksResOverlayM32f mit 6000 mAh (Stufe 5)
-ifneq ($(TARGET_DEVICE),m32f)
+# FrameworksResOverlayCommon (carries the 5000 mAh power profile) is FV only;
+# m32dd installs FrameworksResOverlayM32dd with the 6000 mAh power profile
+ifneq ($(TARGET_DEVICE),m32dd)
 PRODUCT_PACKAGES += \
     FrameworksResOverlayCommon
 endif
@@ -453,9 +453,9 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.verified_boot.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.verified_boot.xml \
     frameworks/native/data/etc/android.software.vulkan.deqp.level-2020-03-01.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.vulkan.deqp.level.xml
 
-# NFC-Permissions + Mifare-Flag nur fuer Geraete mit NFC-Stack
-# (PLAN-M325F-DUAL-BUILD §6.3: nur FV; m32f hat keinen NFC-Stack)
-ifeq (,$(filter m32f,$(TARGET_DEVICE)))
+# NFC permissions and the Mifare feature flag: devices with an NFC stack only
+# FV only: m32dd has no NFC stack
+ifeq (,$(filter m32dd,$(TARGET_DEVICE)))
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.nfc.ese.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.ese.xml \
     frameworks/native/data/etc/android.hardware.nfc.hce.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.hce.xml \
