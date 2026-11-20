@@ -7,6 +7,10 @@
 # Enable updating of APEXes
 $(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
 
+# SKU-Kennung (DEVICE_SKU) fuer SKU-Gates. Muss vor den Gates stehen, die
+# sonst auf das noch leere TARGET_DEVICE schauen wuerden (Produkt-Kontext).
+include device/samsung/mt6768-common/sku.mk
+
 # Non AB
 $(call inherit-product, $(SRC_TARGET_DIR)/product/non_ab_device.mk)
 
@@ -221,7 +225,7 @@ PRODUCT_PACKAGES += \
     libtextclassifier_hash.vendor
 
 # NFC (only for devices with an NFC stack; f22 and m32dd have none)
-ifeq (,$(filter f22 m32dd,$(TARGET_DEVICE)))
+ifeq (,$(filter f22 m32dd,$(DEVICE_SKU)))
     PRODUCT_PACKAGES += \
         android.hardware.nfc@1.2.vendor \
         com.android.nfc_extras \
@@ -256,7 +260,7 @@ PRODUCT_PACKAGES += \
 
 # FrameworksResOverlayCommon (carries the 5000 mAh power profile) is FV only;
 # m32dd installs FrameworksResOverlayM32dd with the 6000 mAh power profile
-ifneq ($(TARGET_DEVICE),m32dd)
+ifneq ($(DEVICE_SKU),m32dd)
 PRODUCT_PACKAGES += \
     FrameworksResOverlayCommon
 endif
@@ -455,7 +459,7 @@ PRODUCT_COPY_FILES += \
 
 # NFC permissions and the Mifare feature flag: devices with an NFC stack only
 # FV only: m32dd has no NFC stack
-ifeq (,$(filter m32dd,$(TARGET_DEVICE)))
+ifeq (,$(filter m32dd,$(DEVICE_SKU)))
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.nfc.ese.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.ese.xml \
     frameworks/native/data/etc/android.hardware.nfc.hce.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.hce.xml \

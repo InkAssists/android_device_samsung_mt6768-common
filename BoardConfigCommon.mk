@@ -6,6 +6,10 @@
 
 COMMON_PATH := device/samsung/mt6768-common
 
+# SKU-Kennung (DEVICE_SKU) fuer Gates: bei den M32-SKUs ist TARGET_DEVICE
+# identisch ("m32"), die SKU steht in TARGET_SAMSUNG_SKU.
+include $(COMMON_PATH)/sku.mk
+
 BUILD_BROKEN_DUP_RULES := true
 BUILD_BROKEN_PREBUILT_ELF_FILES := true
 BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
@@ -149,7 +153,7 @@ BOARD_HAVE_MTK_FM := true
 TARGET_SYSTEM_PROP += $(COMMON_PATH)/system.prop
 TARGET_VENDOR_PROP += $(COMMON_PATH)/vendor.prop
 # NFC props only for devices that actually have an NFC stack (m32dd has none)
-ifneq ($(TARGET_DEVICE),m32dd)
+ifneq ($(DEVICE_SKU),m32dd)
 TARGET_VENDOR_PROP += $(COMMON_PATH)/nfc.prop
 endif
 
