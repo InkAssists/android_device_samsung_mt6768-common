@@ -7,6 +7,14 @@ Licensed SPDX-License-Identifier: Apache-2.0
     <!-- Doze: does this device support STATE_DOZE?  -->
     <bool name="doze_display_state_supported">true</bool>
 
+    <!-- Doze: does this device support STATE_DOZE_SUSPEND?
+         Ohne dieses Flag stutzt DozeSuspendScreenStatePreventingAdapter den von
+         DozeMachine fuer DOZE_AOD angeforderten Zustand 4 auf DOZE (3) zurueck,
+         der MTK-Treiber haelt pri_disp_wakelock und das Geraet suspendet nie
+         (m32-tuning#3). Kernel kann den Zustand: mtkfb_aod_mode_switch() ->
+         primary_display_suspend(). -->
+    <bool name="doze_suspend_display_state_supported">true</bool>
+
     <!-- Doze: check proximity sensor before pulsing? -->
     <bool name="doze_proximity_check_before_pulse">false</bool>
 
