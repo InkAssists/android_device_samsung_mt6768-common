@@ -1,0 +1,4 @@
+# Off-mode MediaTek health service uses a separate domain from hal_health_default.
+allow charger_vendor sysfs_battery:dir r_dir_perms;
+allow charger_vendor sysfs_battery:file r_file_perms;
+allow charger_vendor sysfs_battery:lnk_file r_file_perms;
